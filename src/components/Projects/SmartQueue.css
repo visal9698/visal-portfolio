@@ -1,0 +1,4 @@
+.smart-queue .project-card__art {
+  background:radial-gradient(circle at 50% 32%,#17566a,#0a2733 44%,#08090d 75%);
+}
+.smart-queue .project-card__glow { background:rgba(76,201,255,.18); }

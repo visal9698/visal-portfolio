@@ -1,0 +1,26 @@
+.skills-layout { display:grid; grid-template-columns:240px 1fr; gap:44px; }
+.skills-tabs { display:flex; flex-direction:column; gap:4px; }
+.skills-tabs button {
+  position:relative; display:flex; flex-direction:column; align-items:flex-start; border:0;
+  border-radius:8px; background:transparent; color:var(--smoke); padding:12px 18px; text-align:left;
+  font-family:Impact,sans-serif; font-size:25px; letter-spacing:.04em;
+}
+.skills-tabs button small { display:none; color:var(--smoke); font-family:Inter,sans-serif; font-size:11px; }
+.skills-tabs button.active { background:rgba(255,255,255,.06); color:var(--bone); box-shadow:inset 3px 0 var(--crimson-2); }
+.skills-tabs button.active small { display:block; }
+.skills-grid { display:grid; grid-template-columns:repeat(4,minmax(130px,1fr)); gap:14px; }
+.skill-card {
+  position:relative; min-height:150px; display:flex; flex-direction:column; justify-content:flex-end;
+  overflow:hidden; border:1px solid rgba(255,255,255,.09); border-radius:14px; background:var(--ink-2);
+  padding:16px; transition:.35s var(--ease);
+}
+.skill-card:hover { transform:translateY(-7px); border-color:rgba(255,61,90,.5); box-shadow:0 20px 40px rgba(229,19,43,.10); }
+.skill-card__mono {
+  position:absolute; right:-8px; top:-18px; color:rgba(255,255,255,.055);
+  font-family:Impact,sans-serif; font-size:82px;
+}
+.skill-card strong { position:relative; z-index:1; font-size:15px; }
+.skill-card__line { height:3px; margin-top:12px; overflow:hidden; border-radius:999px; background:rgba(255,255,255,.08); }
+.skill-card__line span { display:block; width:72%; height:100%; background:linear-gradient(90deg,var(--crimson),var(--crimson-2)); }
+@media(max-width:900px){ .skills-layout{grid-template-columns:1fr}.skills-tabs{flex-direction:row}.skills-tabs button{flex:0 0 auto}.skills-tabs button small{display:none!important}.skills-grid{grid-template-columns:repeat(3,1fr)} }
+@media(max-width:600px){ .skills-grid{grid-template-columns:repeat(2,1fr)}.skill-card{min-height:135px}.skills-tabs button{font-size:20px} }

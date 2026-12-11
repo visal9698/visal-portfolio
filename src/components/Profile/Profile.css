@@ -1,0 +1,72 @@
+.opening, .profiles {
+  position: fixed; inset: 0; z-index: 120; overflow: hidden; background: #000;
+}
+.opening__letter { position: absolute; z-index: 30; left: 0; right: 0; height: 7vh; background: #000; transition: 1.2s var(--ease); }
+.opening__letter--top { top: 0; } .opening__letter--bottom { bottom: 0; }
+.opening__letter--up { transform: translateY(-100%); } .opening__letter--down { transform: translateY(100%); }
+.opening__glow {
+  position: absolute; inset: 0;
+  background: radial-gradient(60% 55% at 50% 55%, rgba(229,19,43,.22), transparent 70%);
+}
+.opening__studio {
+  position: absolute; inset: 0; z-index: 12; display: grid; place-items: center;
+  color: var(--mist); font-size: 13px; font-weight: 800; letter-spacing: .6em;
+}
+.opening__portrait {
+  position: absolute; z-index: 2; left: 50%; bottom: 0; height: 68vh; max-height: 820px;
+  width: auto; object-fit: contain; object-position: bottom;
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 98%);
+}
+.opening__titles {
+  position: absolute; z-index: 10; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.opening__titles h1 {
+  margin: 0; font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  font-size: clamp(5rem,20vw,15rem); line-height:.82; text-transform: uppercase;
+  text-shadow: 0 8px 40px #000;
+}
+.opening__titles p { margin: 18px 0 0; color: var(--crimson-2); font-weight: 900; font-size: clamp(12px,2vw,18px); }
+.opening__bottom {
+  position:absolute; z-index:20; left:0; right:0; bottom:9vh; display:flex;
+  flex-direction:column; align-items:center; gap:18px; text-align:center;
+}
+.opening__bottom p { margin:0; color:var(--bone); font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
+.opening__bottom button {
+  min-height:52px; display:flex; align-items:center; gap:10px; border:0; border-radius:999px;
+  padding:14px 34px; background:var(--bone); color:var(--ink); font-weight:900;
+  box-shadow:0 0 60px rgba(229,19,43,.45);
+}
+.opening__skip {
+  position:absolute; z-index:40; right:18px; top:calc(7vh + 12px); display:flex; align-items:center; gap:7px;
+  border:1px solid rgba(255,255,255,.2); border-radius:999px; background:transparent; color:var(--mist);
+  padding:9px 14px; text-transform:uppercase; font-size:10px; letter-spacing:.18em;
+}
+.profiles {
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:60px 20px;
+  background:radial-gradient(60% 50% at 50% 0%,rgba(229,19,43,.14),transparent 70%),var(--ink);
+}
+.profiles h2 { margin:0 0 42px; font-size:clamp(2.2rem,5vw,4.4rem); font-weight:600; }
+.profiles__cards { display:grid; grid-template-columns:repeat(3, minmax(150px,220px)); gap:28px; }
+.profile-card {
+  display:flex; flex-direction:column; align-items:center; gap:10px; border:0; background:none;
+  color:var(--mist); text-align:center;
+}
+.profile-card__avatar {
+  display:grid; place-items:center; width:150px; height:150px; overflow:hidden; border-radius:18px;
+  border:3px solid transparent; background:linear-gradient(145deg,#5220a4,#111); transition:.3s;
+}
+.profile-card:hover .profile-card__avatar, .profile-card:focus-visible .profile-card__avatar { border-color:var(--bone); }
+.profile-card__avatar img { width:100%; height:100%; object-fit:cover; object-position:top; }
+.profile-card__avatar svg { width:48px; height:48px; }
+.profile-card--visal .profile-card__avatar { background:linear-gradient(145deg,#7a0f24,#180408); }
+.profile-card--recruiter .profile-card__avatar { background:linear-gradient(145deg,#1677a8,#09101a); }
+.profile-card--developer .profile-card__avatar { background:linear-gradient(145deg,#17885c,#091511); }
+.profile-card strong { color:var(--bone); font-size:16px; letter-spacing:.08em; }
+.profile-card small { max-width:180px; color:var(--smoke); }
+@media (max-width:700px) {
+  .opening__portrait { height:64vh; }
+  .opening__bottom p { max-width:90vw; line-height:1.7; }
+  .profiles__cards { grid-template-columns:repeat(3, minmax(92px,1fr)); gap:12px; width:100%; }
+  .profile-card__avatar { width:clamp(92px,28vw,150px); height:clamp(92px,28vw,150px); }
+}
